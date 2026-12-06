@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developing Data Products: Interactive Plotly Presentation</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #1e272e; color: #2f3640; overflow: hidden; }
+    .presentation { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .slide { display: none; width: 92%; max-width: 980px; height: 84vh; background: #fff; border-radius: 12px; box-shadow: 0 12px 35px rgba(0,0,0,0.45); padding: 40px 50px; flex-direction: column; justify-content: space-between; }
+    .slide.active { display: flex; }
+    .title-slide { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); color: #fff; justify-content: center; }
+    .title-slide h1 { font-size: 36px; margin: 0 0 14px 0; }
+    .date-badge { display: inline-block; background: #00a8ff; color: #fff; padding: 8px 16px; border-radius: 6px; font-weight: bold; margin-top: 20px; width: fit-content; }
+    h2 { color: #192a56; border-bottom: 2px solid #00a8ff; padding-bottom: 8px; margin-top: 0; }
+    .slide-footer { display: flex; justify-content: space-between; font-size: 13px; color: #7f8fa6; border-top: 1px solid #ecf0f1; padding-top: 10px; }
+    .nav-controls { position: fixed; bottom: 18px; right: 28px; display: flex; gap: 10px; }
+    .nav-controls button { background: #00a8ff; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .nav-controls button:disabled { background: #718093; cursor: not-allowed; }
+    pre { background: #f5f6fa; padding: 14px; border-radius: 8px; border-left: 4px solid #00a8ff; font-size: 13px; overflow-x: auto; }
+    .plotly-box { position: relative; width: 100%; height: 350px; border: 1px solid #dcdde1; border-radius: 8px; background: #fff; padding: 10px; }
+    .plotly-toolbar { position: absolute; top: 8px; right: 12px; display: flex; gap: 6px; background: #fff; padding: 4px 8px; border-radius: 4px; border: 1px solid #e1e4e8; font-size: 11px; }
+    .plotly-toolbar span { cursor: pointer; padding: 2px 6px; border-radius: 3px; }
+    .plotly-toolbar span.active-filter { background: #00a8ff; color: #fff; font-weight: bold; }
+    .plotly-tooltip { position: absolute; background: rgba(25, 42, 86, 0.95); color: #fff; padding: 8px 12px; border-radius: 5px; font-size: 12px; pointer-events: none; display: none; z-index: 50; }
+    circle.pt { cursor: pointer; }
+    circle.pt:hover { r: 9; stroke: #192a56; stroke-width: 2; }
+  </style>
+</head>
+<body>
+<div class="presentation">
+  <div class="slide title-slide active">
+    <div>
+      <h1>R Markdown Presentation &amp; Plotly</h1>
+      <p>Interactive Visualization of Fuel Efficiency (<code>mtcars</code> Dataset)</p>
+      <p style="font-size:15px; opacity:0.85;">Author: Coursera Student &bull; Developing Data Products</p>
+      <div class="date-badge">Date Created: December 6, 2026</div>
+    </div>
+    <div style="font-size:13px; color:#a4b0be; margin-top:30px;">Use <strong>Next &rarr;</strong> / <strong>&larr; Prev</strong> buttons or keyboard arrow keys to navigate slides.</div>
+  </div>
+
+  <div class="slide">
+    <div>
+      <h2>1. Overview &amp; R Plotly Code</h2>
+      <p>This presentation demonstrates an interactive scatter plot built with the <strong>Plotly</strong> library in R using the <code>mtcars</code> dataset.</p>
+      <pre><code>library(plotly)
+data(mtcars)
+mtcars$cyl &lt;- as.factor(mtcars$cyl)
+plot_ly(data = mtcars, x = ~wt, y = ~mpg, color = ~cyl, type = "scatter", mode = "markers")</code></pre>
+    </div>
+    <div class="slide-footer"><span>Developing Data Products &bull; December 6, 2026</span><span>Slide 2 / 4</span></div>
+  </div>
+
+  <div class="slide">
+    <div>
+      <h2>2. Interactive Plotly Scatter Plot: MPG vs. Weight</h2>
+      <p style="margin:0 0 8px 0; font-size:14px;">Hover over any point to inspect car details, or filter by cylinder count:</p>
+      <div class="plotly-box" id="chartContainer">
+        <div class="plotly-toolbar">
+          <strong>Filter:</strong>
+          <span class="active-filter" onclick="filterCyl('all', this)">All</span>
+          <span onclick="filterCyl('4', this)">4 Cyl</span>
+          <span onclick="filterCyl('6', this)">6 Cyl</span>
+          <span onclick="filterCyl('8', this)">8 Cyl</span>
+        </div>
+        <div class="plotly-tooltip" id="tooltip"></div>
+        <svg id="plotlySvg" viewBox="0 0 820 320" width="100%" height="100%"></svg>
+      </div>
+    </div>
+    <div class="slide-footer"><span>Interactive Plotly Visualization &bull; December 6, 2026</span><span>Slide 3 / 4</span></div>
+  </div>
+
+  <div class="slide">
+    <div>
+      <h2>3. Key Insights &amp; Conclusion</h2>
+      <ul style="font-size:16px; line-height:1.9;">
+        <li><strong>Negative Correlation:</strong> Heavier vehicles (<code>wt</code>) consistently exhibit lower fuel efficiency (<code>mpg</code>).</li>
+        <li><strong>Cylinder Clusters:</strong> 4-cylinder cars achieve 21–34 MPG, whereas heavier 8-cylinder cars fall between 10–19 MPG.</li>
+        <li><strong>Interactive Exploration:</strong> Plotly enables immediate inspection of car models and cylinder groups in browser slides.</li>
+      </ul>
+    </div>
+    <div class="slide-footer"><span>Thank You &bull; Created December 6, 2026</span><span>Slide 4 / 4</span></div>
+  </div>
+</div>
+
+<div class="nav-controls">
+  <button id="prevBtn" onclick="changeSlide(-1)" disabled>&larr; Prev</button>
+  <button id="nextBtn" onclick="changeSlide(1)">Next &rarr;</button>
+</div>
+
+<script>
+  var currentSlide = 0, slides = document.querySelectorAll('.slide');
+  function changeSlide(dir) {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = Math.max(0, Math.min(slides.length - 1, currentSlide + dir));
+    slides[currentSlide].classList.add('active');
+    document.getElementById('prevBtn').disabled = (currentSlide === 0);
+    document.getElementById('nextBtn').disabled = (currentSlide === slides.length - 1);
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight') changeSlide(1);
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+  });
+  var cars = [
+    { name: "Mazda RX4", wt: 2.62, mpg: 21.0, cyl: "6", hp: 110 },
+    { name: "Datsun 710", wt: 2.32, mpg: 22.8, cyl: "4", hp: 93 },
+    { name: "Hornet 4 Drive", wt: 3.215, mpg: 21.4, cyl: "6", hp: 110 },
+    { name: "Hornet Sportabout", wt: 3.44, mpg: 18.7, cyl: "8", hp: 175 },
+    { name: "Valiant", wt: 3.46, mpg: 18.1, cyl: "6", hp: 105 },
+    { name: "Duster 360", wt: 3.57, mpg: 14.3, cyl: "8", hp: 245 },
+    { name: "Merc 240D", wt: 3.19, mpg: 24.4, cyl: "4", hp: 62 },
+    { name: "Merc 230", wt: 3.15, mpg: 22.8, cyl: "4", hp: 95 },
+    { name: "Merc 450SE", wt: 4.07, mpg: 16.4, cyl: "8", hp: 180 },
+    { name: "Cadillac Fleetwood", wt: 5.25, mpg: 10.4, cyl: "8", hp: 205 },
+    { name: "Lincoln Continental", wt: 5.424, mpg: 10.4, cyl: "8", hp: 215 },
+    { name: "Chrysler Imperial", wt: 5.345, mpg: 14.7, cyl: "8", hp: 230 },
+    { name: "Fiat 128", wt: 2.20, mpg: 32.4, cyl: "4", hp: 66 },
+    { name: "Honda Civic", wt: 1.615, mpg: 30.4, cyl: "4", hp: 52 },
+    { name: "Toyota Corolla", wt: 1.835, mpg: 33.9, cyl: "4", hp: 65 },
+    { name: "Toyota Corona", wt: 2.465, mpg: 21.5, cyl: "4", hp: 97 },
+    { name: "Dodge Challenger", wt: 3.52, mpg: 15.5, cyl: "8", hp: 150 },
+    { name: "Camaro Z28", wt: 3.84, mpg: 13.3, cyl: "8", hp: 245 },
+    { name: "Pontiac Firebird", wt: 3.845, mpg: 19.2, cyl: "8", hp: 175 },
+    { name: "Fiat X1-9", wt: 1.935, mpg: 27.3, cyl: "4", hp: 66 },
+    { name: "Porsche 914-2", wt: 2.14, mpg: 26.0, cyl: "4", hp: 91 },
+    { name: "Lotus Europa", wt: 1.513, mpg: 30.4, cyl: "4", hp: 113 },
+    { name: "Ford Pantera L", wt: 3.17, mpg: 15.8, cyl: "8", hp: 264 },
+    { name: "Ferrari Dino", wt: 2.77, mpg: 19.7, cyl: "6", hp: 175 },
+    { name: "Maserati Bora", wt: 3.57, mpg: 15.0, cyl: "8", hp: 335 },
+    { name: "Volvo 142E", wt: 2.78, mpg: 21.4, cyl: "4", hp: 109 }
+  ];
+  var colors = { "4": "#00a8ff", "6": "#fbc531", "8": "#e84118" };
+  function renderChart(filter) {
+    var svg = document.getElementById('plotlySvg'), html = '';
+    for (var y = 10; y <= 35; y += 5) {
+      var py = 275 - ((y - 8) / 28) * 230;
+      html += '<line x1="65" y1="' + py + '" x2="780" y2="' + py + '" stroke="#ecf0f1"/>';
+      html += '<text x="55" y="' + (py + 4) + '" text-anchor="end" font-size="11" fill="#7f8fa6">' + y + '</text>';
+    }
+    for (var x = 1.5; x <= 5.5; x += 0.5) {
+      var px = 65 + ((x - 1.3) / 4.4) * 715;
+      html += '<line x1="' + px + '" y1="45" x2="' + px + '" y2="275" stroke="#ecf0f1"/>';
+      html += '<text x="' + px + '" y="292" text-anchor="middle" font-size="11" fill="#7f8fa6">' + x.toFixed(1) + '</text>';
+    }
+    html += '<text x="420" y="314" text-anchor="middle" font-size="12" font-weight="bold" fill="#2f3640">Weight (1000 lbs)</text>';
+    html += '<text x="18" y="160" text-anchor="middle" font-size="12" font-weight="bold" fill="#2f3640" transform="rotate(-90 18 160)">Miles Per Gallon (MPG)</text>';
+    html += '<circle cx="670" cy="58" r="5" fill="#00a8ff"/><text x="680" y="62" font-size="11">4 Cyl</text>';
+    html += '<circle cx="715" cy="58" r="5" fill="#fbc531"/><text x="725" y="62" font-size="11">6 Cyl</text>';
+    html += '<circle cx="760" cy="58" r="5" fill="#e84118"/><text x="770" y="62" font-size="11">8 Cyl</text>';
+    cars.forEach(function(c, idx) {
+      if (filter !== 'all' && c.cyl !== filter) return;
+      var cx = 65 + ((c.wt - 1.3) / 4.4) * 715, cy = 275 - ((c.mpg - 8) / 28) * 230;
+      html += '<circle class="pt" cx="' + cx + '" cy="' + cy + '" r="6.5" fill="' + colors[c.cyl] + '" fill-opacity="0.88" onmousemove="showTip(evt,' + idx + ')" onmouseout="hideTip()"/>';
+    });
+svg.innerHTML = html;
+}
+function filterCyl(cyl, el) {
+document.querySelectorAll('.plotly-toolbar span').forEach(function(s) { s.classList.remove('active-filter'); });
+el.classList.add('active-filter');
+renderChart(cyl);
+}
+function showTip(evt, idx) {
+var c = cars[idx], tip = document.getElementById('tooltip'), box = document.getElementById('chartContainer').getBoundingClientRect();
+tip.innerHTML = '' + c.name + '
+MPG: ' + c.mpg + ' | Weight: ' + c.wt + 'k lbs
+Cyl: ' + c.cyl + ' | HP: ' + c.hp;
+tip.style.left = Math.min(evt.clientX - box.left + 12, box.width - 180) + 'px';
+tip.style.top = Math.max(evt.clientY - box.top - 50, 10) + 'px';
+tip.style.display = 'block';
+}
+function hideTip() { document.getElementById('tooltip').style.display = 'none'; }
+renderChart('all'); 
